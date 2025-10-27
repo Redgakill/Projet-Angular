@@ -1,0 +1,15 @@
+<div class="uk-container uk-height-viewport">
+    <h3 class="uk-card-title">Réinitialiser de Mot de Passe </h3>
+    <div class="uk-margin">
+      <label class="uk-form-label uk-text-left" for="reset-email">Adresse Email</label>
+
+      <div class="uk-form-controls">
+        <input id="reset-email" class="uk-input" [(ngModel)]="email" name="resetEmail" type="email" placeholder="votre.nom@example.com" required>
+        </div>
+      </div>
+
+      <div class="uk-margin-medium-top">
+        <button class="uk-button uk-button-primary uk-width-1-1" (click)="resetPassword()">Envoyer le lien </button>
+      </div>
+</div>
+

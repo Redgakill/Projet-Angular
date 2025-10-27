@@ -1,0 +1,50 @@
+<div class="uk-container uk-height-viewport">
+
+  <div class="uk-card uk-card-default uk-card-hover uk-margin sdv-article-card">
+
+    <div class="uk-card-body">
+
+      @if (article.id != selectArticle.id) {
+        <p class="uk-text-small uk-text-muted">Auteur: {{ article.author }}</p>
+        <p class="uk-text-justify">{{ article.description }}</p>
+      }
+
+      @if (article.id == selectArticle.id) {
+        <form>
+          <div class="uk-margin">
+            <label class="uk-form-label">Titre de l'article:</label>
+            <input class="uk-input" [(ngModel)]="title" name="modificationtitre" type="text">
+          </div>
+
+          <div class="uk-margin">
+            <label class="uk-form-label">Description:</label>
+            <input class="uk-input" [(ngModel)]="desc" name="modificationdescription" type="text">
+          </div>
+
+          <div class="uk-margin">
+            <label class="uk-form-label">Auteur:</label>
+            <input class="uk-input" [(ngModel)]="author" name="modificationAuteur" type="text">
+          </div>
+
+          <div class="uk-margin">
+            <label class="uk-form-label">Lien Image:</label>
+            <input class="uk-input" [(ngModel)]="imgPath" name="modificationImage" type="text">
+          </div>
+        </form>
+      }
+    </div>
+
+    @if (article.id != selectArticle.id) {
+      <button class="uk-button uk-button-text" (click)="modifyArticle(article)">Modifier</button>
+    }
+
+    @if (article.id == selectArticle.id) {
+      <div class="uk-grid-small" uk-grid>
+        <div class="uk-width-expand">
+          <button class="uk-button uk-button-primary uk-width-1-1" (click)="sendModifyArticle()">Envoyer</button>
+        </div>
+      </div>
+    }
+
+  </div>
+</div>

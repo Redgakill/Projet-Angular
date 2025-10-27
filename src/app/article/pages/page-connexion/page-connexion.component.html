@@ -1,0 +1,46 @@
+<div class="uk-container uk-height-viewport">
+    <div class="uk-card uk-card-default uk-card-body uk-box-shadow-medium">
+
+      <h3 class="uk-card-title uk-text-center">Connexion </h3>
+
+
+
+        <div class="uk-margin">
+
+          <label class="uk-form-label" for="form-email">Adresse Email</label>
+
+          <div class="uk-form-controls">
+            <input id="form-email" class="uk-input" [(ngModel)]="email" name="email" type="email" placeholder="votre.nom@example.com" required>
+          </div>
+
+        </div>
+
+        <div class="uk-margin">
+
+          <label class="uk-form-label" for="form-password">Mot de Passe</label>
+
+          <div class="uk-form-controls">
+            <input id="form-password" class="uk-input" [(ngModel)]="password" name="password" type="password" placeholder="********" required>
+          </div>
+
+        </div>
+
+        <div class="uk-margin-medium-top">
+          <button
+            class="uk-button uk-button-primary uk-width-1-1"
+            (click)="sendData()"
+          >
+            Connexion
+          </button>
+        </div>
+    </div>
+
+    <div class="uk-text-center uk-margin-top">
+      <button
+        class="uk-button uk-button-link"
+        (click)="passwordForgot()"
+      >
+        Mot de passe oublié ?
+      </button>
+    </div>
+</div>

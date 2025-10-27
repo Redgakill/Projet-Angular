@@ -1,0 +1,43 @@
+<div class="uk-container uk-height-viewport">
+  <div class="uk-container uk-margin-large-top">
+
+    <div class="uk-flex uk-flex-center uk-margin-large-bottom">
+      <div class="uk-button-group">
+
+        <button (click)="onClickCallApi()" class="uk-button uk-button-primary"> Afficher les articles </button>
+
+        <button (click)="openAddArticle()" class="uk-button uk-button-primary"> Ajouter un article</button>
+
+      </div>
+    </div>
+
+    <div class="uk-grid-match uk-child-width-1-1 uk-child-width-1-2@s uk-child-width-1-3@m" uk-grid>
+
+      @for (information of article; track information) {
+
+        <div>
+          <div (click)="openArticle(information.id)" class="uk-card uk-card-default uk-card-hover uk-card-body">
+
+            <h3 class="uk-card-title uk-margin-small-bottom">
+              {{ information.title || ('Article ' + information.id) }}
+            </h3>
+
+            <div class="uk-text-meta uk-margin-small-bottom">
+              ID: {{ information.id }}
+              @if (information.author) {
+                | Par: {{ information.author }}
+              }
+            </div>
+
+            @if (information.description) {
+              <p class="uk-text-small uk-text-muted">
+                {{ information.description }}
+              </p>
+            }
+
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
